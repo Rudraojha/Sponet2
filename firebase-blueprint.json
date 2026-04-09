@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "athlete": {
+      "title": "Athlete",
+      "description": "Athlete profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "sport": { "type": "string" },
+        "position": { "type": "string" },
+        "age": { "type": "number" },
+        "location": { "type": "string" },
+        "bio": { "type": "string" },
+        "stats": { "type": "object" },
+        "achievements": { "type": "array" },
+        "skills": { "type": "array" },
+        "photoUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "sport"]
+    },
+    "opportunity": {
+      "title": "Opportunity",
+      "description": "Sports trials and scholarships",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "academy": { "type": "string" },
+        "location": { "type": "string" },
+        "sport": { "type": "string" },
+        "type": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "academy", "sport"]
+    },
+    "video": {
+      "title": "Video",
+      "description": "Sports highlight videos",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "views": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "videoUrl"]
+    },
+    "message": {
+      "title": "Message",
+      "description": "Chat messages between users",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "text"]
+    },
+    "application": {
+      "title": "Application",
+      "description": "Athlete applications for opportunities",
+      "type": "object",
+      "properties": {
+        "athleteId": { "type": "string" },
+        "opportunityId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["athleteId", "opportunityId"]
+    }
+  },
+  "firestore": {
+    "/athletes/{athleteId}": {
+      "schema": "athlete",
+      "description": "Public athlete profiles"
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": "opportunity",
+      "description": "Global sports opportunities"
+    },
+    "/videos/{videoId}": {
+      "schema": "video",
+      "description": "Athlete highlight videos"
+    },
+    "/messages/{messageId}": {
+      "schema": "message",
+      "description": "Real-time chat messages"
+    },
+    "/applications/{applicationId}": {
+      "schema": "application",
+      "description": "Opportunity applications"
+    }
+  }
+}

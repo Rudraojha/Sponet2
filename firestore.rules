@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // --- Helper Functions ---
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email == "jaganojha1206@gmail.com";
+    }
+
+    // --- Athletes ---
+    match /athletes/{athleteId} {
+      allow read: if true;
+      allow write: if isOwner(athleteId);
+    }
+
+    // --- Opportunities ---
+    match /opportunities/{opportunityId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // --- Videos ---
+    match /videos/{videoId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    // --- Messages ---
+    match /messages/{messageId} {
+      allow read: if isAuthenticated() && (
+        resource.data.senderId == request.auth.uid || 
+        resource.data.receiverId == request.auth.uid
+      );
+      allow create: if isAuthenticated() && 
+        request.resource.data.senderId == request.auth.uid;
+    }
+
+    // --- Applications ---
+    match /applications/{applicationId} {
+      allow read: if isAuthenticated() && (
+        resource.data.athleteId == request.auth.uid || isAdmin()
+      );
+      allow create: if isAuthenticated() && 
+        request.resource.data.athleteId == request.auth.uid;
+      allow update: if isAdmin();
+    }
+  }
+}
